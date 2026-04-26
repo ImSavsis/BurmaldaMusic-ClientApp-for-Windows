@@ -1,0 +1,59 @@
+{
+  "name": "burmalda-music",
+  "version": "1.0.1",
+  "description": "Burmalda Music — desktop client for NodeShift Music",
+  "main": "main.js",
+  "author": "NodeShift",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win --x64",
+    "build:all": "electron-builder --win --mac --linux"
+  },
+  "build": {
+    "appId": "space.nodeshift.burmalda",
+    "productName": "Burmalda Music",
+    "copyright": "© 2026 NodeShift",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/assets/**/*"
+    ],
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://nodeshift.space/download/"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "src/assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "electron-updater": "^6.8.3"
+  }
+}
